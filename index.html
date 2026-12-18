@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 글로벌 뷰티 트렌드 통합 보고서 | BEAUTYNEXOS Top 50</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #e5e7eb;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --orange: #f37021;
+      --orange-soft: #fff7ed;
+      --navy: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .badge {
+      background: var(--teal);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    nav a:hover {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #164e63 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: 24px;
+    }
+    .hero .meta {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: #e2e8f0;
+      max-width: 780px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 12px; color: #cbd5e1; }
+    .kpi .val { font-size: 24px; font-weight: 800; margin: 4px 0; color: #fff; }
+    .kpi .sub { font-size: 12px; color: #fde68a; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 21px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h2::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--orange);
+    }
+    .shifts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .shift-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fcfdfd;
+    }
+    .shift-card strong { display: block; color: var(--navy); margin-bottom: 6px; }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .pkg-slot {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--orange-soft);
+    }
+    .pkg-slot .tag {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 700;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .action-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--bg);
+    }
+    .action-item .num {
+      font-weight: 800;
+      color: var(--orange);
+      font-size: 13px;
+    }
+    @media print {
+      header.topbar { display: none; }
+      body { background: #fff; }
+      section, .hero { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="badge">EXECUTIVE BRIEF</span>
+        <span>2026 글로벌 뷰티 트렌드 통합 보고서</span>
+      </div>
+      <nav>
+        <a href="#shifts">6대 구조 변화</a>
+        <a href="#packaging">패키징 슬롯</a>
+        <a href="#categories">7대 카테고리</a>
+        <a href="#glossary">핵심 용어</a>
+        <a href="#appendix">부록·지표</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="meta">작성: 해외영업팀 이혜민 과장 · 기준일: 2026. 12. 18 · 근거: BEAUTYNEXOS / BEAUTYSTREAMS Top 50 Year in Review 2026</div>
+      <h1>경계 확장·과학적 신뢰·감각 완성도가 가르는 2026 글로벌 뷰티</h1>
+      <p>
+        피부 고민 중심의 기존 뷰티 문법이 대사·생애주기 관리, 임상·인공지능(AI) 검증, 향수·촉각 경험으로 재편되고 있습니다.
+        중간 지대 브랜드의 가격 방어력이 약화되는 가운데 상위권은 과학·현지 물류로, 대중권은 합리적 대체재와 감각적 완성도로 양극화됩니다.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">카테고리 서열 참고</div>
+          <div class="val">1·2·3·4위</div>
+          <div class="sub">스킨·헤어·향수(3위 부상)·색조</div>
+        </div>
+        <div class="kpi">
+          <div class="label">미국 성인 GLP-1 복용률</div>
+          <div class="val">11%</div>
+          <div class="sub">2024년 3% 대비 확대</div>
+        </div>
+        <div class="kpi">
+          <div class="label">듀프(대체재) 구매 신호</div>
+          <div class="val">51% / 70%</div>
+          <div class="sub">경험 51% · 의도적 구매 70%</div>
+        </div>
+        <div class="kpi">
+          <div class="label">미국 K-뷰티 매출</div>
+          <div class="val">약 $2.8B</div>
+          <div class="sub">전년 대비 약 +48%</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shifts">
+      <h2>6가지 구조적 변화 (원전 기반 재해석)</h2>
+      <div class="shifts">
+        <div class="shift-card">
+          <strong>1. 생애주기·대사 중심 시장 확대</strong>
+          뷰티의 출발점이 ‘피부 결함 교정’에서 ‘신체 대사와 생애 전환기의 회복 관리’로 이동하며, 체중 변화·호르몬 변화·수면·구강·대사 건강이 단일 수요 풀로 통합되고 있습니다.
+        </div>
+        <div class="shift-card">
+          <strong>2. 고관여 ‘옵티마이저’ 세그먼트 부상</strong>
+          기능과 결과를 스스로 설계·검증하려는 소비자층이 가격 결정권을 쥐면서, 단순 성분 함량 소구가 아니라 기전·임상·전문가 권위가 프리미엄의 정당화 조건이 됩니다.
+        </div>
+        <div class="shift-card">
+          <strong>3. 규제·제형 전환에 따른 기준 상향</strong>
+          환경·안전 규제와 처방 재설계가 맞물리며 제형 안정성, 성분 간 상용성, 장기 검증 역량이 진입장벽이자 품질 기준선으로 재편됩니다.
+        </div>
+        <div class="shift-card">
+          <strong>4. 인공지능의 인프라화</strong>
+          인공지능이 캠페인·콘텐츠 제작 도구를 넘어 분자·미생물 탐색 같은 연구개발과 대화형 커머스까지 관통하는 기본 운영 계층으로 자리 잡고 있습니다.
+        </div>
+        <div class="shift-card">
+          <strong>5. K-뷰티 2차 성장의 조건(현지화·물류)</strong>
+          화제성과 초기 수출 파급력만으로는 지속 성장이 어렵고, 현지 체험 접점·재고 운영·물류 통제력을 갖춘 주체만이 반복 구매와 유통 협상력을 확보합니다.
+        </div>
+        <div class="shift-card">
+          <strong>6. 감각적 프리미엄과 ‘듀프’ 소비의 공존</strong>
+          합리적 대체재 소비가 보편화되면서 기본 기능의 범용화는 빨라지지만, 향·온도·촉감·사용 경험이 결합된 감각적 완성도는 별도의 지불의사를 유지시킵니다.
+        </div>
+      </div>
+    </section>
+
+    <section id="packaging">
+      <h2>패키징 혁신 시각 슬롯 (원문 사진 연결용)</h2>
+      <div class="pkg-grid">
+        <div class="pkg-slot">
+          <span class="tag">SLOT 01 · 파우더 정량</span>
+          <strong>분말 제형 토출·방습 구조</strong>
+          <p class="note">원문 PDF의 파우더 패키징 캡처 이미지를 여기에 연결해 정량·위생 개선 포인트를 병기합니다.</p>
+        </div>
+        <div class="pkg-slot">
+          <span class="tag">SLOT 02 · 일체형 드로퍼</span>
+          <strong>스포이트·어플리케이터 통합</strong>
+          <p class="note">원문 PDF의 일체형 드로퍼 이미지를 연결해 도포 정밀도와 사용 단계 축소를 보여줍니다.</p>
+        </div>
+        <div class="pkg-slot">
+          <span class="tag">SLOT 03 · 감각적 팁</span>
+          <strong>냉감·촉각·롤러 어플리케이션</strong>
+          <p class="note">원문 PDF의 쿨링/메탈/실리콘 팁 이미지를 연결해 체감 차별화 요소를 강조합니다.</p>
+        </div>
+        <div class="pkg-slot">
+          <span class="tag">SLOT 04 · 디바이스 결합</span>
+          <strong>제형 + 광·미세전류·마사지 일체화</strong>
+          <p class="note">원문 PDF의 디바이스 결합 용기 이미지를 연결해 홈케어 확장성을 정리합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <h2>7대 카테고리 핵심 요약</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">카테고리</th>
+            <th style="width:42%;">핵심 흐름</th>
+            <th style="width:40%;">대표 키워드 · 사례</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>뷰티 뉴스</strong></td><td>신흥국 향료 거점 확장, 과학·AI 투자, 헤어케어 M&A, 미국 진출</td><td>지바단·dsm-피르메니치, 로레알·엔비디아/오픈AI, 헨켈·올라플렉스, 올리브영</td></tr>
+          <tr><td><strong>제품 혁신</strong></td><td>체중 변화기 관리, 민감 피부 진정, 재생 성분, 폐경·구강·반려동물·야간</td><td>이미지 스킨케어, 아누아·코스알엑스·디오디너리, 조말론·와일드워시, 케라스타즈</td></tr>
+          <tr><td><strong>기술 혁신</strong></td><td>저손상 헤어 기기, AI 흉터 진단·커버, 스마트 샤워, 펜형 기기, 맞춤 제조</td><td>다이슨 에어스무스, 콜마코리아 흉터 기기, 살로니아·엑소코바이오, 주비·누온</td></tr>
+          <tr><td><strong>포장 혁신</strong></td><td>분말 정량·방습, 일체형 스포이트, 냉감·촉각 팁, 제형·기기 결합</td><td>코스모젠·콸리팍, 코스맥스 스머징 드롭, 쿼드팩 마히나, 누온 일체형</td></tr>
+          <tr><td><strong>유통 혁신</strong></td><td>사교형 웰니스 공간, 신채널 다변화, 글로벌 확장, 대화형 AI 구매</td><td>런던 웰니스 클럽, PX·창고형 약국·무신사, 올리브영·세포라, 대화형 앱</td></tr>
+          <tr><td><strong>원료 혁신</strong></td><td>대사 건강, 무알코올·지속형 향료, 신경 노화, 실리콘 대체, 나노 전달</td><td>랄레망·국제향료(IFF), 센소트루 디엠5, 아모레퍼시픽 리포3엑스</td></tr>
+          <tr><td><strong>소셜 트렌드</strong></td><td>절제된 블러시, 대체재 확산, 디저트 향, 주사기 펩타이드, 자가 조합·키꾸</td><td>베이지 블러시, 올리브영·다이소 대체재, 바닐라 레이어링, 키링 장식</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="glossary">
+      <h2>핵심 용어 치트시트</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">용어</th>
+            <th style="width:38%;">쉬운 설명</th>
+            <th style="width:38%;">실무상 유의점</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>GLP-1 계열</strong></td><td>위고비·마운자로 등에 쓰이는 식욕·혈당 조절 계열 약물</td><td>체중 변화기 탄력·두피 수요를 자극하되 의약품 오인 표현 배제</td></tr>
+          <tr><td><strong>듀프(Dupe)</strong></td><td>고가 제품의 향·색감·사용감을 합리적 가격으로 구현한 합법적 대안</td><td>위조품(짝퉁)과 구분하며 구매 경험 51%·의도적 구매 70% 신호 확인</td></tr>
+          <tr><td><strong>환상 실리콘(D4·D5·D6)</strong></td><td>휘발성과 매끄러운 발림성을 주는 고리형 실리콘 원료</td><td>대체 원료 전환 시 휘발 속도·점도·표면장력 변화 및 규제 일정 교차 확인</td></tr>
+          <tr><td><strong>PDRN</strong></td><td>디엔에이(DNA) 조각 계열 재생 성분</td><td>연어 유래 외 발효·비건 대체 논의 확산, 아이케어·패치 중심</td></tr>
+          <tr><td><strong>옵티마이저(Optimizer)</strong></td><td>화장품·시술·건강기능식품을 함께 설계하는 고관여 소비자군</td><td>미국 성인 약 6% 규모 참고, 임상 근거·AI 활용도 높음</td></tr>
+          <tr><td><strong>뉴로-에이징</strong></td><td>피부 신경전달·감각 저하를 노화 경로로 다루는 연구</td><td>진정·편안함·스트레스 완화 서사와 결합</td></tr>
+          <tr><td><strong>광생체조절(PBM)</strong></td><td>특정 파장의 빛으로 세포 대사·회복을 돕는 기술</td><td>기기·어플리케이터 결합 제품의 핵심 설명 요소</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="appendix">
+      <h2>부록: 주요 금액·투자·지표 및 실행 우선순위</h2>
+      <div class="actions" style="margin-bottom:18px;">
+        <div class="action-item"><div class="num">PRIORITY 01</div><strong>성장 축 재분류</strong><br/>체중 변화기·폐경·야간 루틴 분리 검토</div>
+        <div class="action-item"><div class="num">PRIORITY 02</div><strong>근거 3단 소구</strong><br/>기전 → 임상·시험 → 사용 순서 통일</div>
+        <div class="action-item"><div class="num">PRIORITY 03</div><strong>미국 이원화</strong><br/>바이럴 의존 축소, 현지 체험·물류 병행</div>
+        <div class="action-item"><div class="num">PRIORITY 04</div><strong>AI 가독성 정비</strong><br/>전성분·효능·규제 데이터 표준화</div>
+        <div class="action-item"><div class="num">PRIORITY 05</div><strong>감각 완성도</strong><br/>향 레이어링·냉감·정량·촉각 강화</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>항목</th><th>수치 · 금액</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>시장 전망</td><td>글로벌 헤어케어</td><td>925억 → 1,660억 달러</td><td>2025 → 2030년(CAGR 12.4%)</td></tr>
+          <tr><td>시장 전망</td><td>중동·아프리카 향수</td><td>85.4억 달러</td><td>2026~2033년(CAGR 4.7%)</td></tr>
+          <tr><td>시장 전망</td><td>글로벌 기능성 음료 / 펫케어</td><td>3,159억 / 4,991억 달러</td><td>각각 2033년·2034년 전망치</td></tr>
+          <tr><td>M&A · 투자</td><td>헨켈 — 올라플렉스 / 낫 유어 마더스</td><td>14억 달러 / 매출 약 2.04억 달러</td><td>원전 내 월별 표기 혼재 점검 필요</td></tr>
+          <tr><td>R&D 투자</td><td>로레알 인도 허브 / 마네 디자인 센터</td><td>3억 5,000만 유로 / 4,500만 유로</td><td>향후 5년 / 2028년 목표</td></tr>
+          <tr><td>소비 지표</td><td>PDRN 검색 / 폐경 / 민감 피부</td><td>+322.3% / +8% / 47%</td><td>기관·기준시점별 참고 지표</td></tr>
+        </tbody>
+      </table>
+      <p class="note">
+        검토 메모: 단기 소셜 유행(DIY·주사기 펩타이드·키링 꾸미기)은 콘텐츠 참고용으로 분리하고, EU D4·D5·D6 제한 시점 및 미확보 웨비나 Q&A 기록은 별도 검증 대상으로 관리합니다.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
